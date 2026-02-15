@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Para mi niña · San Valentín gatuno 💜</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #f3e5f5 0%, #e1d1f0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            position: relative;
+            overflow: auto;
+        }
+
+        /* Elementos decorativos */
+        .floating-cat, .flower-bg {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 1;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        /* Contenedor principal */
+        .card-container {
+            position: relative;
+            width: min(600px, 95%);
+            min-height: 550px;
+            perspective: 2000px;
+            z-index: 10;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            min-height: 550px;
+            transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        /* Caras de la carta */
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            min-height: 550px;
+            backface-visibility: hidden;
+            border-radius: 40px;
+            padding: 25px 20px;
+            background: rgba(255, 245, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px rgba(147, 112, 169, 0.3), 0 0 0 2px white, 0 0 0 5px #e6d0f0;
+            border: 1px solid #f3d9ff;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .card-front {
+            transform: rotateY(0deg);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        /* Clase para girar */
+        .flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        /* Portada */
+        .cover-title {
+            font-size: 2.2rem;
+            color: #8a6fa0;
+            text-shadow: 2px 2px 0 #f3d9ff;
+            margin-bottom: 25px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .cover-cat {
+            font-size: 4rem;
+            animation: purr 1.5s infinite;
+            margin: 20px 0;
+        }
+
+        @keyframes purr {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .open-btn {
+            background: #b797cf;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            padding: 15px 40px;
+            border-radius: 60px;
+            box-shadow: 0 7px 0 #765a8a;
+            cursor: pointer;
+            font-weight: bold;
+            border: 2px solid white;
+            margin-top: 20px;
+            transition: 0.1s;
+        }
+
+        .open-btn:active {
+            transform: translateY(7px);
+            box-shadow: 0 2px 0 #765a8a;
+        }
+
+        /* Propuesta */
+        .proposal-box {
+            width: 100%;
+            text-align: center;
+        }
+
+        .proposal-box h1 {
+            color: #7d6092;
+            font-size: 2rem;
+            margin: 10px 0;
+        }
+
+        .question {
+            font-size: 1.8rem;
+            margin: 25px 0;
+            color: #a9449b;
+            background: #f8ecff;
+            padding: 15px 25px;
+            border-radius: 50px;
+            display: inline-block;
+            border: 3px solid white;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin: 30px 0;
+            position: relative;
+            min-height: 120px;
+            flex-wrap: wrap;
+        }
+
+        .btn-si, .btn-no {
+            font-size: 2rem;
+            padding: 12px 40px;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            border: 3px solid white;
+            transition: 0.1s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn-si {
+            background: #b3d9a0;
+            color: #2d5e2c;
+            box-shadow: 0 6px 0 #6f9e6d;
+        }
+
+        .btn-no {
+            background: #f1b6c1;
+            color: #a1394b;
+            box-shadow: 0 6px 0 #b16d7a;
+            position: relative;
+        }
+
+        .btn-si:active {
+            transform: translateY(6px);
+            box-shadow: 0 1px 0 #6f9e6d;
+        }
+
+        /* Juego */
+        .game-section {
+            width: 100%;
+        }
+
+        .score-board {
+            background: #f0d9ff;
+            border-radius: 50px;
+            padding: 15px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            border: 3px solid white;
+            box-shadow: 0 5px 0 #bba6d1;
+            margin-bottom: 15px;
+        }
+
+        .score-item, .round-counter {
+            background: white;
+            border-radius: 30px;
+            padding: 8px 15px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #60487a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .reset-btn {
+            background: #dbbfec;
+            border: none;
+            border-radius: 30px;
+            padding: 8px 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #503c63;
+            border: 2px solid white;
+            box-shadow: 0 4px 0 #a184b9;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .reset-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #a184b9;
+        }
+
+        .difficulty-indicator {
+            background: #f0d2ff;
+            padding: 5px 20px;
+            border-radius: 30px;
+            display: inline-block;
+            margin: 5px 0;
+            font-size: 1.2rem;
+            border: 2px solid white;
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            background: #e5cef0;
+            padding: 15px;
+            border-radius: 40px;
+            border: 4px solid white;
+            box-shadow: 0 8px 0 #b797cf;
+            margin: 15px 0;
+            width: 100%;
+            max-width: 350px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cell {
+            aspect-ratio: 1;
+            background: #faefff;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            box-shadow: inset 0 -4px 0 #dbbceb, 0 4px 0 #a37bb9;
+            border: 2px solid white;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            min-width: 70px;
+        }
+
+        .cell:active {
+            transform: scale(0.95);
+        }
+
+        .endgame-message {
+            background: #fbefff;
+            border-radius: 50px;
+            padding: 15px;
+            text-align: center;
+            border: 4px solid white;
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+
+        .card-final {
+            position: absolute;
+            width: 100%;
+            min-height: 550px;
+            backface-visibility: hidden;
+            border-radius: 40px;
+            padding: 25px;
+            background: rgba(255, 230, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px rgba(147, 112, 169, 0.3);
+            transform: rotateY(180deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .signature {
+            color: #9f79b5;
+            border-top: 2px dashed #d7b0ea;
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 500px) {
+            .card-front, .card-back, .card-container, .card-inner {
+                min-height: 500px;
+            }
+            .cell {
+                font-size: 2.2rem;
+                min-width: 55px;
+            }
+            .board {
+                max-width: 280px;
+            }
+            .btn-si, .btn-no {
+                font-size: 1.6rem;
+                padding: 10px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Decoración -->
+    <div class="floating-cat" style="top: 10%; left: 5%;">🌸🐱🌸</div>
+    <div class="floating-cat" style="bottom: 15%; right: 8%;">🐈⬛🌼🐈</div>
+    <div class="flower-bg" style="top: 20%; right: 10%;">🌷🐾🌷</div>
+
+    <!-- Carta principal -->
+    <div class="card-container" id="cardContainer">
+        <div class="card-inner" id="cardInner">
+            <!-- PORTADA (FRONTAL) -->
+            <div class="card-front">
+                <div class="cover-title">
+                    <span>💌</span> Para mi niña <span>💌</span>
+                </div>
+                <div class="cover-cat">
+                    🐈‍⬛✨💜✨🐈
+                </div>
+                <button class="open-btn" id="openCardBtn">
+                    <i class="fas fa-envelope-open-text"></i> Abrir
+                </button>
+                <div style="margin-top: 20px; color: #a27ab3;">con amor · Eduardo</div>
+            </div>
+
+            <!-- INTERIOR (DORSO) -->
+            <div class="card-back" id="cardBack">
+                <!-- Propuesta (visible inicialmente al girar) -->
+                <div id="proposalArea" class="proposal-box">
+                    <h1>te amo muchísimo mi niña 💕</h1>
+                    <div style="font-size: 3rem;">😻💗🐾</div>
+                    <div class="question">¿Quisieras ser mi San Valentín, Josselin?</div>
+                    <div class="btn-group" id="buttonGroup">
+                        <button class="btn-si" id="btnSi">💖 SÍ</button>
+                        <button class="btn-no" id="btnNo">💔 NO</button>
+                    </div>
+                    <div class="signature">Eduardo 🌷</div>
+                </div>
+
+                <!-- Juego (oculto inicialmente) -->
+                <div id="gameArea" class="game-section hidden">
+                    <div class="score-board">
+                        <div class="score-item"><i class="fas fa-cat"></i> Josselin: <span id="playerScore">0</span></div>
+                        <div class="score-item"><i class="fas fa-robot"></i> EDUARDO: <span id="aiScore">0</span></div>
+                        <div class="round-counter"><i class="far fa-clock"></i> Ronda <span id="roundCount">1</span>/5</div>
+                        <button class="reset-btn" id="resetGameBtn">🔄 Reiniciar</button>
+                    </div>
+
+                    <div style="text-align: center;">
+                        <span class="difficulty-indicator" id="difficultyDisplay">🐱 Dificultad: fácil</span>
+                    </div>
+
+                    <div class="board" id="board"></div>
+                    <div id="gameMessage" class="endgame-message">🌸 Tu turno, mi amor 🌸</div>
+                </div>
+            </div>
+
+            <!-- CARTA FINAL (oculta) -->
+            <div class="card-final hidden" id="cardFinal">
+                <i class="fas fa-heart" style="font-size: 4rem; color: #d47eb3;"></i>
+                <div style="font-size: 2.5rem; margin: 20px 0;">💌</div>
+                <div style="font-size: 1.8rem; text-align: center; line-height: 1.4;">
+                    <p>Gracias por jugar</p>
+                    <p>te amo muchísimo mi amor</p>
+                    <p>te espero a las 6 pm</p>
+                </div>
+                <i class="fas fa-cat" style="font-size: 4rem; color: #aa80c7; margin-top: 20px;"></i>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // Elementos DOM
+            const cardContainer = document.getElementById('cardContainer');
+            const openBtn = document.getElementById('openCardBtn');
+            const proposalArea = document.getElementById('proposalArea');
+            const gameArea = document.getElementById('gameArea');
+            const cardFinal = document.getElementById('cardFinal');
+            const btnSi = document.getElementById('btnSi');
+            const btnNo = document.getElementById('btnNo');
+            const buttonGroup = document.getElementById('buttonGroup');
+            
+            // Elementos del juego
+            const boardEl = document.getElementById('board');
+            const playerScoreSpan = document.getElementById('playerScore');
+            const aiScoreSpan = document.getElementById('aiScore');
+            const roundCountSpan = document.getElementById('roundCount');
+            const gameMessage = document.getElementById('gameMessage');
+            const resetBtn = document.getElementById('resetGameBtn');
+            const difficultyDisplay = document.getElementById('difficultyDisplay');
+
+            // Variables de juego
+            let board = ['', '', '', '', '', '', '', '', ''];
+            let currentPlayer = 'X';
+            let gameActive = false;
+            let playerWins = 0, aiWins = 0, round = 1;
+            let matchFinished = false;
+            let currentDifficulty = 0;
+
+            // Abrir carta (girar)
+            openBtn.addEventListener('click', () => {
+                cardContainer.classList.add('flipped');
+            });
+
+            // Botón SÍ
+            btnSi.addEventListener('click', () => {
+                proposalArea.classList.add('hidden');
+                gameArea.classList.remove('hidden');
+                resetMatch();
+                gameMessage.innerHTML = '💜 ¡Juegas como ❌, Edu es ⭕ 💜';
+            });
+
+            // Botón NO huye
+            function moveNoButton() {
+                const btn = btnNo;
+                const container = buttonGroup;
+                const maxX = container.clientWidth - btn.clientWidth - 20;
+                const maxY = container.clientHeight - btn.clientHeight - 20;
+                
+                if (maxX > 20 && maxY > 20) {
+                    btn.style.position = 'absolute';
+                    btn.style.left = Math.random() * maxX + 'px';
+                    btn.style.top = Math.random() * maxY + 'px';
+                }
+            }
+
+            btnNo.addEventListener('mouseenter', moveNoButton);
+            btnNo.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                moveNoButton();
+            });
+
+            // Funciones del juego
+            function renderBoard() {
+                boardEl.innerHTML = '';
+                for (let i = 0; i < 9; i++) {
+                    const cell = document.createElement('div');
+                    cell.classList.add('cell');
+                    if (board[i] !== '') cell.classList.add('taken');
+                    cell.dataset.index = i;
+                    cell.innerHTML = board[i] === 'X' ? '❌' : board[i] === 'O' ? '⭕' : '';
+                    cell.addEventListener('click', handleCellClick);
+                    boardEl.appendChild(cell);
+                }
+            }
+
+            function handleCellClick(e) {
+                if (matchFinished || !gameActive) return;
+                const index = e.currentTarget.dataset.index;
+                if (board[index] !== '' || currentPlayer !== 'X') return;
+
+                board[index] = 'X';
+                renderBoard();
+
+                if (checkWin('X')) {
+                    playerWins++;
+                    playerScoreSpan.innerText = playerWins;
+                    updateDifficulty();
+                    
+                    if (playerWins >= 3) {
+                        showFinalCard();
+                        return;
+                    }
+                    
+                    round++;
+                    if (round > 5) {
+                        endMatch();
+                    } else {
+                        resetRound();
+                    }
+                    gameMessage.innerHTML = '🎉 ¡Ganaste! +1 punto';
+                    return;
+                }
+
+                if (isBoardFull()) {
+                    gameMessage.innerHTML = '😲 Empate';
+                    resetRound();
+                    return;
+                }
+
+                // Turno IA
+                currentPlayer = 'O';
+                gameActive = false;
+                setTimeout(aiMove, 300);
+            }
+
+            function aiMove() {
+                if (matchFinished) return;
+
+                const emptyCells = board.reduce((acc, cell, idx) => cell === '' ? [...acc, idx] : acc, []);
+                if (emptyCells.length === 0) return;
+
+                let moveIndex;
+                if (currentDifficulty === 0) { // fácil
+                    moveIndex = emptyCells[Math.floor(Math.random() * emptyCells.length)];
+                } else if (currentDifficulty === 1) { // medio
+                    if (Math.random() < 0.4) {
+                        moveIndex = emptyCells[Math.floor(Math.random() * emptyCells.length)];
+                    } else {
+                        moveIndex = getBestMove('O');
+                    }
+                } else { // imposible
+                    moveIndex = getBestMove('O');
+                }
+
+                board[moveIndex] = 'O';
+                renderBoard();
+
+                if (checkWin('O')) {
+                    aiWins++;
+                    aiScoreSpan.innerText = aiWins;
+                    
+                    if (aiWins >= 3) {
+                        showFinalCard();
+                        return;
+                    }
+                    
+                    round++;
+                    if (round > 5) {
+                        endMatch();
+                    } else {
+                        resetRound();
+                    }
+                    gameMessage.innerHTML = '😿 Edu ganó';
+                    return;
+                }
+
+                if (isBoardFull()) {
+                    gameMessage.innerHTML = '🐾 Empate';
+                    resetRound();
+                    return;
+                }
+
+                currentPlayer = 'X';
+                gameActive = true;
+            }
+
+            function getBestMove(piece) {
+                // Centro
+                if (board[4] === '') return 4;
+                
+                // Intentar ganar
+                for (let i = 0; i < 9; i++) {
+                    if (board[i] === '') {
+                        board[i] = piece;
+                        if (checkWin(piece)) {
+                            board[i] = '';
+                            return i;
+                        }
+                        board[i] = '';
+                    }
+                }
+                
+                // Bloquear
+                const opponent = piece === 'O' ? 'X' : 'O';
+                for (let i = 0; i < 9; i++) {
+                    if (board[i] === '') {
+                        board[i] = opponent;
+                        if (checkWin(opponent)) {
+                            board[i] = '';
+                            return i;
+                        }
+                        board[i] = '';
+                    }
+                }
+                
+                // Esquinas
+                const corners = [0,2,6,8].filter(i => board[i] === '');
+                if (corners.length > 0) return corners[Math.floor(Math.random() * corners.length)];
+                
+                // Aleatorio
+                const empty = board.reduce((acc, cell, idx) => cell === '' ? [...acc, idx] : acc, []);
+                return empty[Math.floor(Math.random() * empty.length)];
+            }
+
+            function updateDifficulty() {
+                if (playerWins === 1) {
+                    currentDifficulty = 1;
+                    difficultyDisplay.innerHTML = '🐱 Dificultad: medio';
+                } else if (playerWins >= 2) {
+                    currentDifficulty = 2;
+                    difficultyDisplay.innerHTML = '🐱 Dificultad: imposible';
+                }
+            }
+
+            function checkWin(p) {
+                const wins = [
+                    [0,1,2],[3,4,5],[6,7,8],
+                    [0,3,6],[1,4,7],[2,5,8],
+                    [0,4,8],[2,4,6]
+                ];
+                return wins.some(pattern => pattern.every(idx => board[idx] === p));
+            }
+
+            function isBoardFull() {
+                return board.every(cell => cell !== '');
+            }
+
+            function resetRound() {
+                board = ['', '', '', '', '', '', '', '', ''];
+                currentPlayer = 'X';
+                gameActive = true;
+                renderBoard();
+                roundCountSpan.innerText = round;
+            }
+
+            function endMatch() {
+                matchFinished = true;
+                gameActive = false;
+                gameMessage.innerHTML = '🤍 Juego terminado';
+            }
+
+            function resetMatch() {
+                playerWins = 0; aiWins = 0; round = 1;
+                playerScoreSpan.innerText = '0';
+                aiScoreSpan.innerText = '0';
+                roundCountSpan.innerText = '1';
+                currentDifficulty = 0;
+                difficultyDisplay.innerHTML = '🐱 Dificultad: fácil';
+                gameActive = true;
+                matchFinished = false;
+                board = ['', '', '', '', '', '', '', '', ''];
+                currentPlayer = 'X';
+                renderBoard();
+                gameMessage.innerHTML = '🌸 Tu turno, mi amor 🌸';
+            }
+
+            function showFinalCard() {
+                gameArea.classList.add('hidden');
+                cardFinal.classList.remove('hidden');
+                matchFinished = true;
+                gameActive = false;
+            }
+
+            resetBtn.addEventListener('click', () => {
+                if (!cardFinal.classList.contains('hidden')) {
+                    cardFinal.classList.add('hidden');
+                    gameArea.classList.remove('hidden');
+                }
+                resetMatch();
+            });
+
+            // Inicializar
+            renderBoard();
+            resetMatch();
+        })();
+    </script>
+</body>
+</html>
